@@ -1,0 +1,25 @@
+# Leo 🦁 — compañero de gimnasio pixel art
+
+Leo es una app web (PWA de un solo archivo) que convierte el entrenamiento y la alimentación en un juego: una mascota pixel art que crece contigo según tu constancia.
+
+## Qué hace
+- **Entrenar:** rutina por día, registro de series, peso, RPE, cronómetro de descanso y récords.
+- **Guías de técnica:** 15 ejercicios con ilustración pixel art inicial/final y mini-mapa muscular.
+- **Mapa de recuperación:** figura anatómica (frontal y posterior) que se tiñe por músculo según la fatiga.
+- **Nutrición:** metas automáticas (Mifflin-St Jeor + actividad + objetivo), análisis diario por reglas (sin IA) y resumen semanal.
+- **Rangos y vestidor:** 7 rangos por XP, accesorios, temas y sonidos 8-bit desbloqueables.
+- **Tus datos son tuyos:** todo se guarda en el dispositivo (localStorage), con exportar/importar JSON y sincronización opcional en la nube.
+
+## Usarla
+Es HTML estático: abre `index.html` o publícala en cualquier hosting estático (Netlify, Cloudflare Pages, GitHub Pages). Las imágenes de `guias/` se cargan aparte.
+
+## Nube opcional (Supabase)
+Viene desactivada. Para activarla:
+1. Crea un proyecto en Supabase y ejecuta `supabase/leo_cloud.sql` (esquema privado `leo` + funciones RPC `leo_cloud_*`, contraseñas con bcrypt, tokens de sesión, límite de intentos).
+2. En `index.html` completa `CLOUD_URL` (`https://TU-PROYECTO.supabase.co/rest/v1/rpc/`) y `CLOUD_KEY` (tu anon key pública). Nunca uses la service_role key en el cliente.
+
+## Contribuir
+Issues y pull requests bienvenidos: nuevos ejercicios y guías, traducciones, accesibilidad y mascotas.
+
+## Licencia
+MIT © 2026 Alexis Guerra

@@ -1,5 +1,9 @@
 # Leo 🦁 — compañero de gimnasio pixel art
 
+<p align="center"><img src="docs/leo-demo.gif" width="280" alt="Leo en acción"></p>
+
+<p align="center"><b><a href="https://alexisguerra86.github.io/Leo/">▶ Probar la demo</a></b></p>
+
 Leo es una app web (PWA de un solo archivo) que convierte el entrenamiento y la alimentación en un juego: una mascota pixel art que crece contigo según tu constancia.
 
 ## Qué hace
@@ -9,6 +13,11 @@ Leo es una app web (PWA de un solo archivo) que convierte el entrenamiento y la 
 - **Nutrición:** metas automáticas (Mifflin-St Jeor + actividad + objetivo), análisis diario por reglas (sin IA) y resumen semanal.
 - **Rangos y vestidor:** 7 rangos por XP, accesorios, temas y sonidos 8-bit desbloqueables.
 - **Tus datos son tuyos:** todo se guarda en el dispositivo (localStorage), con exportar/importar JSON y sincronización opcional en la nube.
+
+## Capturas
+| Inicio | Entrenar | Descansar | Nutrirse | Logros |
+|---|---|---|---|---|
+| <img src="docs/inicio.png" width="160"> | <img src="docs/entrenar.png" width="160"> | <img src="docs/descansar.png" width="160"> | <img src="docs/nutrirse.png" width="160"> | <img src="docs/logros.png" width="160"> |
 
 ## Usarla
 Es HTML estático: abre `index.html` o publícala en cualquier hosting estático (Netlify, Cloudflare Pages, GitHub Pages). Las imágenes de `guias/` se cargan aparte.

@@ -22,4 +22,7 @@ Viene desactivada. Para activarla:
 Issues y pull requests bienvenidos: nuevos ejercicios y guías, traducciones, accesibilidad y mascotas.
 
 ## Licencia
-MIT © 2026 Alexis Guerra
+GNU AGPL-3.0 © 2026 Alexis Guerra. Puedes usar, estudiar y modificar Leo; si distribuyes una versión modificada o la ofreces como servicio web, debes publicar su código bajo la misma licencia y mantener la atribución. El nombre "Leo" y su mascota son identidad del proyecto.
+
+## Demo
+https://alexisguerra86.github.io/Leo/

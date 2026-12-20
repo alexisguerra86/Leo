@@ -206,6 +206,7 @@
     .pl-user-txt span{font-size:12px;font-weight:800;color:#475569}
     .pl-user-go{font-size:26px;font-weight:900;color:#2458D3}
     .pl-err{font-size:12px;font-weight:900;color:#BE123C;min-height:16px}
+    .pl-passopt summary{cursor:pointer;list-style:none;padding:4px 0}.pl-passopt summary::-webkit-details-marker{display:none}.pl-passopt[open] summary{color:#0F172A}
     .cloud-line{display:block;width:100%;text-align:center;font-size:11.5px;font-weight:900;color:#1E3A7A;background:#EFF6FF;border:2px solid #182442;border-radius:10px;padding:5px 8px}
     .cloud-line[hidden]{display:none!important}
     .cloud-line.warn{color:#92400E;background:#FFFBEB;border-color:#D97706}
@@ -603,7 +604,9 @@
     .gd-foot{font-size:10.5px;font-weight:700;color:#64748B;line-height:1.35}
     body.gd-lock{overflow:hidden}
     .gd-search{width:100%}
-    .gd-rows{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto}
+    .gd-rows{display:flex;flex-direction:column;gap:6px}
+    .gd-rows.all{max-height:420px;overflow-y:auto}
+    .gd-more{width:100%;margin-top:6px;background:#F1F5F9;border:2px solid #182442;border-radius:12px;padding:9px 10px;font-size:12px;font-weight:900;color:#182442;box-shadow:0 2px 0 #182442}
     .gd-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;border:2px solid #182442;border-radius:12px;padding:5px 8px 5px 5px;min-height:56px}
     .gd-th{flex:0 0 auto;width:46px;height:46px;border:2px solid #CBD5E1;border-radius:9px;overflow:hidden;position:relative;background:#fff;display:flex;align-items:center;justify-content:center}
     .gd-th img{position:absolute;left:0;top:0;height:100%;width:200%;max-width:none}
@@ -829,11 +832,15 @@
         <form id="auth-create" class="tama-card p-3 space-y-2" autocomplete="on" hidden>
           <div class="text-sm font-black text-slate-900">✨ Crear perfil</div>
           <div id="auth-legacy" class="lx-last" hidden>📦 Encontré datos de antes en este teléfono (rutinas, historial, peso). Se guardarán en este perfil.</div>
-          <div><label class="lx-lbl" for="cr-user">👤 Usuario</label><input type="text" id="cr-user" name="username" autocomplete="username" autocapitalize="none" maxlength="24" placeholder="Ej: alexis" class="lx-in" /></div>
-          <div class="lx-g2">
-            <div><label class="lx-lbl" for="cr-pass">🔒 Contraseña</label><input type="password" id="cr-pass" name="new-password" autocomplete="new-password" class="lx-in" /></div>
-            <div><label class="lx-lbl" for="cr-pass2">Repetir</label><input type="password" id="cr-pass2" autocomplete="new-password" class="lx-in" /></div>
-          </div>
+          <div><label class="lx-lbl" for="cr-user">👤 ¿Cómo te llamas?</label><input type="text" id="cr-user" name="username" autocomplete="username" autocapitalize="none" maxlength="24" placeholder="Ej: cami" class="lx-in" /></div>
+          <details id="cr-pass-box" class="pl-passopt">
+            <summary class="lx-lbl">🔒 Ponerle contraseña (opcional)</summary>
+            <div class="lx-g2" style="margin-top:6px">
+              <div><label class="lx-lbl" for="cr-pass">Contraseña</label><input type="password" id="cr-pass" name="new-password" autocomplete="new-password" class="lx-in" /></div>
+              <div><label class="lx-lbl" for="cr-pass2">Repetir</label><input type="password" id="cr-pass2" autocomplete="new-password" class="lx-in" /></div>
+            </div>
+            <div class="lx-sub" style="margin-top:4px">Sirve si comparten el teléfono. Si te creas cuenta en la nube, esa contraseña queda para este perfil.</div>
+          </details>
           <div><label class="lx-lbl" for="cr-pet">🐱 Nombre de tu mascota</label><input type="text" id="cr-pet" maxlength="16" value="Leo" class="lx-in" /></div>
           <div id="auth-weights" class="lx-g2">
             <div><label class="lx-lbl" for="cr-weight">⚖️ Peso actual (kg)</label><input type="text" inputmode="decimal" id="cr-weight" placeholder="Opcional" class="lx-in" /></div>
@@ -843,13 +850,13 @@
           <button type="submit" class="tama-btn w-full rounded-xl bg-emerald-400 text-slate-950 text-xs font-black py-3">🐾 Crear perfil y empezar</button>
           <button type="button" data-action="auth-cloud" class="tama-btn pl-cloud-btn w-full rounded-xl bg-sky-200 text-slate-950 text-xs font-black py-3">☁️ Entrar con mi cuenta en la nube</button>
           <button type="button" id="auth-cancel" class="pl-link" data-action="auth-back">‹ Volver a los perfiles</button>
-          <div class="lx-sub">Tu perfil y tus datos quedan en este teléfono. La contraseña se guarda cifrada (hash). Después puedes guardarlos en la nube desde Ajustes.</div>
+          <div class="lx-sub">Tu perfil y tus datos quedan en este teléfono, sin cuentas ni correos. Si le pones contraseña, se guarda cifrada (hash). Después puedes respaldarlos en la nube desde Ajustes.</div>
         </form>
 
         <form id="auth-cloud" class="tama-card p-3 space-y-2" autocomplete="on" hidden>
           <div class="text-sm font-black text-slate-900">☁️ Entrar con mi cuenta en la nube</div>
           <div class="lx-sub">Para un teléfono nuevo o la app en otra dirección: escribe el usuario y la contraseña de tu cuenta en la nube y traigo tus datos.</div>
-          <div><label class="lx-lbl" for="ac-user">👤 Usuario de la nube</label><input type="text" id="ac-user" name="username" autocomplete="username" autocapitalize="none" maxlength="32" placeholder="Ej: alexis" class="lx-in" /></div>
+          <div><label class="lx-lbl" for="ac-user">👤 Usuario de la nube</label><input type="text" id="ac-user" name="username" autocomplete="username" autocapitalize="none" maxlength="32" placeholder="Ej: cami" class="lx-in" /></div>
           <div><label class="lx-lbl" for="ac-pass">🔒 Contraseña</label><input type="password" id="ac-pass" name="password" autocomplete="current-password" class="lx-in" /></div>
           <div class="pl-err" id="ac-err"></div>
           <button type="submit" id="ac-go" class="tama-btn w-full rounded-xl bg-blue-600 text-white text-xs font-black py-3">☁️ Entrar y traer mis datos</button>
@@ -1461,6 +1468,7 @@
         <h2 class="text-base font-black">👤 Mi cuenta en este teléfono</h2>
         <div class="lx-sub">Usuario: <b id="acct-user">—</b>. Tus datos se guardan en este teléfono, separados de los otros perfiles. Para usarlos en otro teléfono o en otra dirección de la app, guárdalos en la nube (abajo).</div>
         <label class="pl-toggle" for="in-askpass"><span class="text-xs font-black">🔒 Pedir contraseña al abrir la app</span><input type="checkbox" id="in-askpass" /></label>
+        <div class="lx-sub" id="askpass-note" hidden>Este perfil no tiene contraseña. Si creas tu cuenta en la nube, su contraseña queda también para este perfil y podrás activar esta opción.</div>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" data-action="new-profile" class="tama-btn rounded-xl bg-slate-100 text-slate-950 text-xs font-black py-2.5">➕ Otro perfil</button>
           <button type="button" data-action="logout" class="tama-btn rounded-xl bg-rose-100 text-rose-800 text-xs font-black py-2.5">🚪 Cerrar sesión</button>
@@ -3852,9 +3860,12 @@
       function weekDates(dStr) { const m = weekKey(dStr || todayStr()); const a = []; for (let i = 0; i < 7; i++) a.push(addDays(m, i)); return a; }
       function weekPlan() {
         const t = todayStr(), need = weekGoal();
+        const st = (state && /^\d{4}-\d{2}-\d{2}$/.test(state.startDate || '')) ? state.startDate : null; // v43
+        const first = !!st && weekKey(st) === weekKey(t);
         const days = weekDates(t).map(function (d) {
-          const se = sessionAt(d);
-          return { date: d, dow: dowOf(d), sess: se, done: gymOn(d).length > 0, isToday: d === t, past: d < t };
+          const pre = first && d < st;
+          const se = pre ? null : sessionAt(d);
+          return { date: d, dow: dowOf(d), sess: se, done: gymOn(d).length > 0, isToday: d === t, past: d < t, pre: pre };
         });
         const done = days.filter(function (x) { return x.done; }).length;
         const left = Math.max(0, need - done);
@@ -3864,7 +3875,8 @@
         if (left <= 0) status = 'met';
         else if (daysLeft < left) status = 'short';
         else if (daysLeft <= left + 1) status = 'tight';
-        return { need: need, done: done, left: left, daysLeft: daysLeft, plannedLeft: plannedLeft, status: status, days: days };
+        if (first && (status === 'short' || status === 'tight')) status = 'start'; // v43: la primera semana no se cobra
+        return { need: need, done: done, left: left, daysLeft: daysLeft, plannedLeft: plannedLeft, status: status, days: days, first: first };
       }
       function nEntrenos(n) { return n + (n === 1 ? ' entreno' : ' entrenos'); }
       function nDias(n) { return n + (n === 1 ? ' día' : ' días'); }
@@ -3872,6 +3884,7 @@
         p = p || weekPlan();
         const satAhead = new Date(todayStr() + 'T12:00:00').getDay() !== 0; // aún queda sábado (o es hoy)
         if (p.status === 'met') return '¡Meta cumplida: ' + p.done + ' de ' + p.need + '! 🔥 Lo que venga ahora es extra.';
+        if (p.status === 'start') return 'Semana de arranque: ' + (p.done ? 'ya llevas ' + nEntrenos(p.done) + ' y cada uno suma' : 'lo que entrenes desde hoy ya suma') + '. Tu meta de ' + p.need + ' por semana parte el lunes. 🐾';
         if (p.status === 'short') return 'Esta semana ya no llegamos a ' + p.need + ', pero cada entreno suma. ' + (p.daysLeft ? '¡Vamos por ' + nEntrenos(p.done + p.daysLeft) + '! 🐾' : 'La próxima la sacamos. 🐾');
         if (p.status === 'tight') return 'Te quedan ' + nEntrenos(p.left) + ' y ' + nDias(p.daysLeft) + ': ' + (satAhead ? '¡el sábado también sirve!' : '¡hoy es el día!') + ' 💪';
         if (p.plannedLeft < p.left) return 'Vas ' + p.done + ' de ' + p.need + '. Tu plan de esta semana tiene ' + nEntrenos(p.plannedLeft) + ' más: agrega uno con 🔄 Cambiar horario (el sábado sirve).';
@@ -4301,7 +4314,7 @@
           const info = streakInfo();
           if (info.thisWeek >= info.need) return true;
           const st = weekPlan().status; // v28: al día = la meta aún alcanza con holgura (días flexibles)
-          return st === 'met' || st === 'ok';
+          return st === 'met' || st === 'ok' || st === 'start'; // v43
         } catch (e) { return true; }
       }
       function weightTrendOk() {
@@ -5416,13 +5429,13 @@
           if (x.sess) cls.push('plan');
           if (x.sess && x.sess.changed) cls.push('chg');
           if (x.done) cls.push('done');
-          if (x.past && x.sess && !x.done) cls.push('miss');
+          if (x.past && x.sess && !x.done && !x.pre) cls.push('miss');
           if (x.isToday) cls.push('today');
           const tm = x.done ? (x.sess ? x.sess.time : 'extra') : (x.sess ? x.sess.time : '–');
           return '<div class="' + cls.join(' ') + '" data-swday="' + x.date + '"><b>' + DAY_3[x.dow] + '</b><span>' + tm + '</span><em>' + (x.done ? '✓' : '') + '</em></div>';
         }).join('');
         const msg = document.getElementById('sw-msg');
-        if (msg) { msg.textContent = planMsg(wp); msg.className = 'sw-msg' + (wp.status === 'met' ? ' met' : (wp.status === 'ok' ? ' ok' : '')); }
+        if (msg) { msg.textContent = planMsg(wp); msg.className = 'sw-msg' + (wp.status === 'met' ? ' met' : ((wp.status === 'ok' || wp.status === 'start') ? ' ok' : '')); }
         const ed = document.getElementById('sched-editor'), tg = document.getElementById('sw-toggle');
         if (ed) ed.hidden = !swEditorOpen;
         if (tg) tg.textContent = swEditorOpen ? '✖️ Cerrar cambios de horario' : '🔄 Cambiar horario de hoy / esta semana';
@@ -6264,7 +6277,7 @@
         }
 
         const authUser = e.target.closest('[data-auth-user]');
-        if (authUser) { authSel = authUser.getAttribute('data-auth-user'); showAuth('login'); return; }
+        if (authUser) { authSel = authUser.getAttribute('data-auth-user'); const au0 = findUser(authSel); if (au0 && !au0.hash) { enterApp(au0.id); return; } showAuth('login'); return; } // v43: sin contraseña entra directo
         const furBtn = e.target.closest('[data-fur]');
         if (furBtn) { setPet('fur', furBtn.getAttribute('data-fur')); return; }
         const outBtn = e.target.closest('[data-outfit]');
@@ -7823,6 +7836,8 @@
         const mus = Object.keys(G.m || {}).filter(function (k) { return G.m[k] >= 0.8 && MUS[k]; }).map(function (k) { return MUS[k].n; }); // p. ej. "pecho"
         return normTxt([G.n, G.pri, (G.sec || []).join(' '), (G.names || []).join(' '), mus.join(' '), extra || ''].join(' '));
       }
+      let gdShowAll = false; // v44: guías plegadas (sin búsqueda se ven las primeras)
+      const GD_PREVIEW = 4;
       function renderGuideList() {
         const box = document.getElementById('gd-list'); if (!box) return;
         const qEl = document.getElementById('gd-q'), q = normTxt(qEl ? qEl.value : '').trim();
@@ -7837,15 +7852,24 @@
         const words = q ? q.split(/\s+/) : [];
         const vis = rows.filter(function (r) { const t = guideSearchText(r.G, r.alias.join(' ')); return words.every(function (w) { return t.indexOf(w) !== -1; }); });
         const cnt = document.getElementById('gd-count'); if (cnt) cnt.textContent = vis.length + (vis.length === 1 ? ' guía' : ' guías');
-        box.innerHTML = vis.length ? vis.map(function (r) {
+        const folded = !q && !gdShowAll && vis.length > GD_PREVIEW; // v44
+        const shown = folded ? vis.slice(0, GD_PREVIEW) : vis;
+        box.classList.toggle('all', !q && gdShowAll);
+        const moreBtn = (!q && vis.length > GD_PREVIEW) ? '<button type="button" class="gd-more" data-gd-more="' + (folded ? 'open' : 'close') + '">' + (folded ? '📖 Ver las ' + vis.length + ' guías ›' : 'Mostrar menos ‹') + '</button>' : '';
+        box.innerHTML = vis.length ? shown.map(function (r) {
           const G = r.G, img = G.img ? GUIDE_IMG_BASE + G.img + '.webp' : null;
           return '<button type="button" class="gd-row" data-open-guide="' + (r.k ? 'key' : 'name') + '"' + (r.k ? ' data-gkey="' + r.k + '"' : '') + ' data-gname="' + escHtml(r.name) + '">' +
             '<span class="gd-th">' + (img ? '<img src="' + img + '" alt="" loading="lazy" decoding="async">' : '<i>📝</i>') + '</span>' +
             '<span class="gd-rt"><b>' + escHtml(r.k ? G.n : r.name) + '</b><em>' + escHtml(G.pri) + (r.mine && r.k && normTxt(r.name) !== normTxt(G.n) ? ' · ' + escHtml(r.alias.join(' / ')) : '') + '</em></span>' +
             (r.mine ? '<span class="gd-tag">' + (r.k ? 'En tu rutina' : 'Guía general') + '</span>' : '') + '<span class="rc-go">›</span></button>';
-        }).join('') : '<div class="lx-sub">No encontré guías para «' + escHtml(qEl.value) + '». Prueba con el músculo (p. ej. «pecho») o parte del nombre.</div>';
+        }).join('') + moreBtn : '<div class="lx-sub">No encontré guías para «' + escHtml(qEl.value) + '». Prueba con el músculo (p. ej. «pecho») o parte del nombre.</div>';
       }
       document.addEventListener('input', function (e) { if (e.target && e.target.id === 'gd-q') renderGuideList(); });
+      document.addEventListener('click', function (e) { // v44: abrir / plegar la lista de guías
+        const b = e.target && e.target.closest && e.target.closest('[data-gd-more]'); if (!b) return;
+        gdShowAll = b.getAttribute('data-gd-more') === 'open'; renderGuideList();
+        if (!gdShowAll) { const h = document.getElementById('gd-q'); if (h) h.scrollIntoView({ block: 'center' }); }
+      });
       window.__leoGuides = { list: function () { return GUIDES.map(function (g) { return { k: g.k, n: g.n, img: g.img, names: g.names }; }); }, keyFor: guideKeyFor, open: openGuide, close: closeGuide, current: function () { return gdCur && gdCur.k; } };
       // ===== v25: pantalla de bienvenida / inicio de sesión y ajustes de mascota =====
       function freshState(w, goal) {
@@ -7856,6 +7880,7 @@
         s.health = { startWeight: w || null, currentWeight: w || null, goalWeight: goal || null, steps: 0, calories: 0, protein: 0, sleep: 7.5, weightLog: w ? [{ date: todayStr(), w: w }] : [] };
         s.pet = Object.assign({}, PET_DEFAULT);
         s.origin = 'v25';
+        s.startDate = todayStr(); // v43: semana de arranque
         return s;
       }
       function syncPetToIndex() {
@@ -7921,6 +7946,7 @@
         } else if (view === 'login') {
           const u = findUser(authSel);
           if (!u) return showAuth('list');
+          if (!u.hash) { setTimeout(function () { enterApp(u.id); }, 0); return; } // v43
           authEl('auth-login').hidden = false;
           authEl('lg-who').textContent = (u.pet && u.pet.name ? u.pet.name : 'Leo') + ' te espera, ' + u.name + '.';
           authEl('lg-user').value = u.name;
@@ -7974,11 +8000,13 @@
         const pet = (authEl('cr-pet').value || '').trim().slice(0, 16) || 'Leo';
         if (!id) { err.textContent = 'Escribe un usuario (letras o números).'; return; }
         if (findUser(id)) { err.textContent = 'Ese usuario ya existe en este teléfono. Elige otro o entra con él.'; return; }
-        if (p1.length < 4) { err.textContent = 'La contraseña debe tener al menos 4 caracteres.'; return; }
-        if (p1 !== p2) { err.textContent = 'Las contraseñas no coinciden.'; return; }
+        if (p1 || p2) { // v43: la contraseña es opcional
+          if (p1.length < 4) { err.textContent = 'La contraseña debe tener al menos 4 caracteres.'; return; }
+          if (p1 !== p2) { err.textContent = 'Las contraseñas no coinciden.'; return; }
+        }
         err.textContent = '';
-        const salt = newSalt();
-        hashPass(salt, p1).then(function (hash) {
+        const salt = p1 ? newSalt() : null;
+        (p1 ? hashPass(salt, p1) : Promise.resolve(null)).then(function (hash) {
           const key = profileKey(id);
           const legacyRaw = lsGet(LEGACY_KEY);
           let data = null;
@@ -7998,6 +8026,7 @@
           PROF.users.push({ id: id, name: name, salt: salt, hash: hash, askPass: false, pet: data.pet, created: Date.now() });
           saveProfiles();
           ['cr-user', 'cr-pass', 'cr-pass2', 'cr-weight', 'cr-goal'].forEach(function (x) { const e = authEl(x); if (e) e.value = ''; });
+          { const pb = authEl('cr-pass-box'); if (pb) pb.open = false; }
           authEl('cr-pet').value = 'Leo';
           enterApp(id);
           try { if (data.origin === 'v25' && !v38PlanCount()) setTimeout(v38OpenOnboarding, 350); } catch (e) {} // v38
@@ -8036,7 +8065,8 @@
           const raw = lsGet(LEGACY_KEY); lb.hidden = !raw;
           if (raw) { try { const o = JSON.parse(raw); const n = (o.sessions || o.history || []).length; const inf = document.getElementById('legacy-info'); if (inf) inf.textContent = n ? ('Contiene ' + n + ' sesiones guardadas.') : ''; } catch (e) {} }
         })();
-        const ap = document.getElementById('in-askpass'); if (ap) ap.checked = !!(u && u.askPass);
+        const ap = document.getElementById('in-askpass');
+        if (ap) { const hp = !!(u && u.hash); ap.checked = hp && !!u.askPass; ap.disabled = !hp; const nb = document.getElementById('askpass-note'); if (nb) nb.hidden = hp; } // v43
         cloudRenderStatus();
         renderPetSettings();
         try { v38RenderSettings(); renderMeasures(); } catch (e) { console.error(e); } // v38

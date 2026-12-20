@@ -606,6 +606,18 @@
     .gd-search{width:100%}
     .gd-rows{display:flex;flex-direction:column;gap:6px}
     .gd-rows.all{max-height:420px;overflow-y:auto}
+    /* v50: estilo nuevo de Leo y Lea */
+    .v50-show,.v50-showg{display:none}
+    .v50 .v50-show{display:block}.v50 .v50-showg{display:grid}
+    .v50 .v50-show[hidden]{display:none}
+    .v50 .v50-hide{display:none!important}
+    .v50 #leo-canvas,.v50 #rk-cv,.v50 #rk-cel-cv,.v50 #pet-preview,.v50 #wd-cv,.v50 #li-pet,.v50 #leo-portrait,.v50 .pl-sw canvas,.v50 #auth-leo{image-rendering:auto}
+    .vt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .vt-item{border:2px solid #182442;border-radius:12px;padding:6px 4px;text-align:center;background:#F8FAFC}
+    .vt-item img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+    .vt-item b{display:block;font-size:11px;font-weight:900;color:#182442;line-height:1.2}
+    .vt-item em{display:block;font-size:10px;font-style:normal;color:#64748B;font-weight:800}
+    .vt-item.off img{filter:brightness(0);opacity:.3}
     /* v45: modo principiante */
     .beg{display:none}
     .lv-new .beg{display:block}
@@ -857,6 +869,7 @@
             </div>
             <div class="lx-sub" style="margin-top:4px">Sirve si comparten el teléfono. Si te creas cuenta en la nube, esa contraseña queda para este perfil.</div>
           </details>
+          <div class="v50-showg lx-g2"><button type="button" class="ob-lv on" data-crg="m">🐱 Leo</button><button type="button" class="ob-lv" data-crg="f">🐱 Lea</button></div>
           <div><label class="lx-lbl" for="cr-pet">🐱 Nombre de tu mascota</label><input type="text" id="cr-pet" maxlength="16" value="Leo" class="lx-in" /></div>
           <div id="auth-weights" class="lx-g2">
             <div><label class="lx-lbl" for="cr-weight">⚖️ Peso actual (kg)</label><input type="text" inputmode="decimal" id="cr-weight" placeholder="Opcional" class="lx-in" /></div>
@@ -949,7 +962,7 @@
 
         <!-- Escenario Pixel Art Animado de Leo (160x96 px) -->
         <div class="relative rounded-2xl border-[3.5px] border-[#16161D] overflow-hidden bg-[#C4CCD8] select-none">
-          <canvas id="leo-canvas" width="320" height="192" class="pixel-canvas"></canvas>
+          <canvas id="leo-canvas" width="960" height="576" class="pixel-canvas"></canvas>
           <span id="leo-mood-tag" class="absolute top-2 right-2 text-[10px] font-black px-2 py-0.5 rounded-lg bg-[#16161D]/85 text-[#FFC928] border border-[#FFC928]/60 pointer-events-none">😺 ENFOCADO</span>
           
         </div>
@@ -1316,6 +1329,7 @@
         </div>
         <div class="rk-txt" id="rk-txt"></div>
         <div class="rk-unlock" id="rk-unlock"></div>
+        <button type="button" data-action="open-showcase" class="v50-show tama-btn w-full rounded-xl bg-amber-300 text-slate-950 text-sm font-black py-3">🏆 Vitrina de trofeos</button>
         <details class="lm2"><summary>📜 Todos los rangos y lo que desbloquean</summary><ul class="rk-list" id="rk-list"></ul></details>
         <details class="lm2"><summary>⭐ De dónde viene tu XP</summary><div class="rk-src" id="rk-src"></div>
           <div class="lx-sub">Entreno 100 XP (1 por día) · serie 5 XP (máx. 40 al día) · récord personal 40 XP (máx. 3 al día) · semana cumplida 150 XP + racha 20 XP por semana seguida (hasta 10) · semana de descarga 50 XP · día de comida Excelente 40 / Bien 25 / A mejorar 10 · otra actividad 30 XP. Se calcula desde tu historial guardado.</div></details>
@@ -1488,16 +1502,19 @@
         <div class="pl-preview"><canvas id="pet-preview" width="240" height="200" class="pixel-canvas"></canvas></div>
         <div><div class="lx-lbl">🐾 Elige tu mascota (se desbloquean subiendo de rango)</div><div class="pl-swatches" id="pet-kinds"></div></div>
         <div><label class="lx-lbl" for="in-petname">Nombre de tu mascota</label><input type="text" id="in-petname" maxlength="16" class="lx-in" placeholder="Leo" /></div>
-        <div id="fur-row"><div class="lx-lbl">🎨 Color del pelaje (gato)</div><div class="pl-swatches" id="sw-fur"></div></div>
-        <div><div class="lx-lbl">👕 Color de la ropa (polera, cintillo y zapatillas)</div><div class="pl-swatches" id="sw-outfit"></div></div>
-        <div><div class="lx-lbl">🧢 Accesorio rápido</div><div class="pl-swatches" id="sw-acc"></div></div>
-        <button type="button" data-action="open-wardrobe" class="tama-btn w-full rounded-xl bg-amber-300 text-slate-950 text-sm font-black py-3">👕 Abrir vestidor (accesorios por rango)</button>
-        <div class="lx-sub" id="wear-sum"></div>
+        <div class="v50-show"><div class="lx-lbl">🐱 Leo o Lea</div><div class="pl-swatches" id="sw-gender"></div></div>
+        <div class="v50-show" id="coat-row"><div class="lx-lbl">🎨 Color del pelaje</div><div class="pl-swatches" id="sw-coat"></div></div>
+        <div id="fur-row" class="v50-hide"><div class="lx-lbl">🎨 Color del pelaje (gato)</div><div class="pl-swatches" id="sw-fur"></div></div>
+        <div class="v50-hide"><div class="lx-lbl">👕 Color de la ropa (polera, cintillo y zapatillas)</div><div class="pl-swatches" id="sw-outfit"></div></div>
+        <div class="v50-hide"><div class="lx-lbl">🧢 Accesorio rápido</div><div class="pl-swatches" id="sw-acc"></div></div>
+        <button type="button" data-action="open-wardrobe" class="v50-hide tama-btn w-full rounded-xl bg-amber-300 text-slate-950 text-sm font-black py-3">👕 Abrir vestidor (accesorios por rango)</button>
+        <button type="button" data-action="open-showcase" class="v50-show tama-btn w-full rounded-xl bg-amber-300 text-slate-950 text-sm font-black py-3">🏆 Vitrina de trofeos</button>
+        <div class="lx-sub v50-hide" id="wear-sum"></div>
         <div><div class="lx-lbl">🎨 Tema de fondo</div><div class="rk-chips" id="look-themes"></div></div>
         <div><div class="lx-lbl">🎵 Sonido de celebración</div><div class="rk-chips" id="look-sounds"></div></div>
         <div><div class="lx-lbl">🎬 Intro al abrir la app (en este teléfono)</div><div class="rk-chips" id="intro-modes"></div>
           <button type="button" id="intro-preview" class="tama-btn w-full rounded-xl bg-sky-100 text-slate-950 text-xs font-black py-2.5 mt-2">▶️ Ver la intro ahora</button></div>
-        <div class="lx-sub">El cintillo deportivo viene puesto siempre. En modo Alerta se pone rojo y en modo Bestia amarillo, para que veas el modo de un vistazo. Para dormir se saca el accesorio.</div>
+        <div class="lx-sub v50-hide">El cintillo deportivo viene puesto siempre. En modo Alerta se pone rojo y en modo Bestia amarillo, para que veas el modo de un vistazo. Para dormir se saca el accesorio.</div>
       </div>
       <div class="tama-card p-4 space-y-3">
         <h2 class="text-base font-black">👤 Mi cuenta en este teléfono</h2>
@@ -1661,6 +1678,15 @@
         <div class="tp-list" id="ob-tpls"></div>
         <button type="button" data-ob="done" class="tama-btn w-full rounded-xl bg-emerald-400 text-slate-950 text-sm font-black py-3">✅ Listo, ¡a entrenar!</button>
         <button type="button" data-ob="skip" class="pl-link w-full">Saltar por ahora</button>
+      </div>
+    </div>
+  </div>
+  <div id="vt-modal" class="an-modal" hidden role="dialog" aria-modal="true" aria-labelledby="vt-title"><!-- v50 -->
+    <div class="an-modal-box">
+      <div class="tama-card p-4 space-y-2.5">
+        <div class="lx-row"><h2 id="vt-title" class="text-base font-black">🏆 Vitrina de trofeos</h2><button type="button" class="gd-x" data-vt="close" aria-label="Cerrar">✕</button></div>
+        <div class="lx-sub" id="vt-sub"></div>
+        <div class="vt-grid" id="vt-list"></div>
       </div>
     </div>
   </div>
@@ -4785,6 +4811,7 @@
       function drawPortrait() {
         const c = document.getElementById('leo-portrait');
         if (!c) return;
+        try { if (v50PortraitInto(c, v50Name())) return; } catch (e) {} // v50
         const ctx = c.getContext('2d');
         ctx.imageSmoothingEnabled = false;
         ctx.clearRect(0, 0, c.width, c.height);
@@ -4797,6 +4824,161 @@
       }
 
       let lastPortraitMood = '';
+      // ===================== v50: Leo y Lea con el estilo nuevo (una hoja de cuadros por personaje) =====================
+      // leo2/manifest.json describe 140 hojas (Leo/Lea × 8 colores × 7 formas + 4 mascotas × sus formas × 2).
+      // Cada hoja trae los 9 estados en filas. Si algo no carga, todo vuelve al dibujo anterior (v39).
+      var V50_BASE = 'leo2/', V50_Q = '?v=50';
+      var V50 = { man: null, st: 'idle', sheets: {}, atlas: null, pre: {} };
+      var V50_FORM = { newborn: 'bebe', cub: 'cachorro', young: 'joven', adult: 'adulto', hunter: 'cazador', beast: 'bestia', legend: 'leyenda' };
+      var V50_PET = { dog: 'perro', fox: 'zorro', wolf: 'lobo', tiger: 'tigre' };
+      var V50_COATS = [['naranja', 'Naranja clásico', '#E67E22'], ['gris', 'Gris plata', '#8B95A5'], ['negro', 'Negro pantera', '#2F3542'], ['blanco', 'Blanco nieve', '#ECEFF4'],
+        ['canela', 'Canela café', '#7B4B2A'], ['dorado', 'Dorado miel', '#F4B942'], ['azul_ruso', 'Azul ruso', '#5B7899'], ['morado', 'Morado místico', '#8E63B5']];
+      var V50_K = 0.592; // px de la escena (320×192) por px de la hoja: la bestia mide ~170 de 192
+      // Vitrina: trofeos que se desbloquean por rango (los accesorios de rango ya vienen dibujados en cada forma)
+      var V50_TROPHIES = [
+        ['bebe_shaker_bebe', 'Shaker bebé', 0], ['bebe_cinta_roja', 'Cinta ninja roja', 1], ['bebe_collar_cascabel', 'Collar con cascabel', 1],
+        ['joven_munequeras_pro', 'Muñequeras pro', 2], ['joven_mancuernas_hex', 'Mancuernas hex', 2], ['joven_audifonos_gym', 'Audífonos gym', 2],
+        ['adulto_cinturon_fuerza', 'Cinturón de fuerza', 3], ['adulto_shaker_titan', 'Shaker titán', 3], ['adulto_medalla_oro', 'Medalla de oro', 4],
+        ['bestia_capa_campeon', 'Capa de campeón', 5], ['bestia_barra_dorada', 'Barra olímpica dorada', 5], ['bestia_corona_oro', 'Corona legendaria', 6]];
+      function v50On() { return !!(V50.man && V50.st === 'ready'); }
+      function v50Refresh() { try { lastPortraitMood = ''; drawPortrait(); } catch (e) {} try { if (CURRENT_USER) { renderPetSettings(); renderRank(); } } catch (e) {} try { renderAuthLeo(); } catch (e) {} }
+      function v50Load() {
+        if (V50.st !== 'idle') return;
+        V50.st = 'loading';
+        try {
+          fetch(V50_BASE + 'manifest.json' + V50_Q).then(function (r) { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); }).then(function (m) {
+            if (!m || !m.sheets) throw new Error('manifest vacío');
+            V50.man = m; V50.st = 'ready'; document.documentElement.classList.add('v50'); v50Refresh();
+          }).catch(function (e) { V50.st = 'fail'; try { v40Log(e, 'v50'); } catch (e2) {} });
+        } catch (e) { V50.st = 'fail'; }
+        const a = new Image(); a.onload = function () { V50.atlas = a; v50Refresh(); }; a.src = V50_BASE + 'retratos.webp' + V50_Q;
+      }
+      function v50Pet() { return Object.assign({}, PET_DEFAULT, (state && state.pet) || {}); }
+      function v50Coat(c) { return V50_COATS.some(function (x) { return x[0] === c; }) ? c : 'naranja'; }
+      function v50NameFor(kind, gender, coat, ri) {
+        const r = Math.max(0, Math.min(RANKS.length - 1, ri == null ? 0 : ri));
+        let form = V50_FORM[RANKS[r].k] || 'bebe';
+        kind = kind || 'leo';
+        if (kind !== 'leo') { const min = PETS[kind] ? PETS[kind].rank : 0; if (r < min) form = V50_FORM[RANKS[min].k]; }
+        if (kind === 'leo') return (gender === 'f' ? 'lea' : 'leo') + '_' + form + '_' + v50Coat(coat);
+        const b = V50_PET[kind]; return b ? b + (gender === 'f' ? '_f' : '') + '_' + form : null;
+      }
+      function v50Name(ri, kind) { const p = v50Pet(); return v50NameFor(kind || petKind(), p.gender, p.coat, ri == null ? curRank() : ri); }
+      function v50Sheet(name) {
+        if (!name || !v50On() || !V50.man.sheets[name]) return null;
+        let S = V50.sheets[name]; if (S) return S;
+        S = V50.sheets[name] = { st: 'loading', img: new Image(), meta: V50.man.sheets[name], tops: {} };
+        S.img.onload = function () { S.st = 'ready'; v50Refresh(); };
+        S.img.onerror = function () { S.st = 'fail'; try { v40Log('no cargó ' + name, 'v50'); } catch (e) {} };
+        S.img.src = V50_BASE + name + '.webp' + V50_Q;
+        return S;
+      }
+      function v50Cur(ri, kind) { const S = v50Sheet(v50Name(ri, kind)); return S && S.st === 'ready' ? S : null; }
+      function v50Preload() { // la hoja del rango siguiente, para que la celebración al subir ya la tenga
+        try { const r = curRank(); if (r + 1 < RANKS.length) { const n = v50Name(r + 1); if (n && !V50.pre[n]) { V50.pre[n] = 1; v50Sheet(n); } } } catch (e) {}
+      }
+      function v50StateFor(mood, now) {
+        if (mood === 'sleep') return 'durmiendo';
+        if (mood === 'sleepy') return 'con_sueno';
+        if (mood === 'thirsty') return 'con_sed';
+        if (mood === 'tired') return 'cansado';
+        if (mood === 'strict') return 'alerta';
+        if (mood === 'recovery') return 'recuperacion';
+        if (mood === 'bonus') return 'celebrando';
+        if (mood === 'beast') return 'entrenando';
+        if (now - V39.happyT0 >= 0 && now - V39.happyT0 < 1440) return 'celebrando'; // ✓ serie, agua, logros: dos saltos de alegría
+        if (v39Training()) return 'entrenando';
+        return 'reposo';
+      }
+      function v50Idx(st, t) { const d = st.d, tot = d.reduce(function (s, x) { return s + x; }, 0) || 1; let r = ((t % tot) + tot) % tot; for (let i = 0; i < d.length; i++) { if (r < d[i]) return i; r -= d[i]; } return 0; }
+      function v50Top(S, stName) { // fila superior con pelaje del primer cuadro del estado (para los efectos que van sobre la cabeza)
+        if (S.tops[stName] != null) return S.tops[stName];
+        let top = 0;
+        try {
+          const M = S.meta, st = M.states[stName], c = document.createElement('canvas'); c.width = M.fw; c.height = M.fh;
+          const cg = c.getContext('2d', { willReadFrequently: true }); cg.drawImage(S.img, 0, st.row * M.fh, M.fw, M.fh, 0, 0, M.fw, M.fh);
+          const d = cg.getImageData(0, 0, M.fw, M.fh).data;
+          outer: for (let y = 0; y < M.fh; y++) for (let x = 0; x < M.fw; x++) if (d[(y * M.fw + x) * 4 + 3] > 0) { top = y; break outer; }
+        } catch (e) {}
+        return (S.tops[stName] = top);
+      }
+      // dibuja el cuadro del estado con los pies en (x, feetY); k = px de destino por px de la hoja
+      function v50Draw(g, S, stName, t, x, feetY, k, frame) {
+        const M = S.meta, st = M.states[stName] || M.states.reposo;
+        const i = frame != null ? frame : (RM ? 0 : v50Idx(st, t));
+        const dx = x - M.cx * k, dy = feetY - M.feet * k;
+        const prev = g.imageSmoothingEnabled; g.imageSmoothingEnabled = true; try { g.imageSmoothingQuality = 'high'; } catch (e) {}
+        g.drawImage(S.img, i * M.fw, st.row * M.fh, M.fw, M.fh, dx, dy, M.fw * k, M.fh * k);
+        g.imageSmoothingEnabled = prev;
+        return { top: dy + v50Top(S, stName) * k };
+      }
+      // retrato (cabeza) desde el atlas de 96×96
+      function v50PortraitInto(cv, name) {
+        if (!V50.atlas || !v50On() || !name || !V50.man.sheets[name]) return false;
+        const p = V50.man.sheets[name].p, S = V50.man.cell || 96;
+        const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
+        const sc = Math.min(cv.width / S, cv.height / S), w = S * sc, h = S * sc;
+        g.imageSmoothingEnabled = true; try { g.imageSmoothingQuality = 'high'; } catch (e) {}
+        g.drawImage(V50.atlas, p[0], p[1], S, S, (cv.width - w) / 2, cv.height - h, w, h);
+        g.imageSmoothingEnabled = false;
+        return true;
+      }
+      // escena de dormir: el gimnasio de noche con Leo durmiendo en el suelo
+      function v50Sleep(ctx, S) {
+        if (ok(IMG.bg)) ctx.drawImage(IMG.bg, 0, 0, 320, 192); else px(ctx, 0, 0, 320, 192, '#C4CCD8');
+        ctx.save(); ctx.globalAlpha = 0.6; px(ctx, 0, 0, 320, 192, '#0B1030'); ctx.restore();
+        const r = v50Draw(ctx, S, 'durmiendo', v39Now(), 160, 186, V50_K);
+        if (!RM) {
+          const zy = Math.round((tick * 0.6) % 18);
+          ctx.save(); ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#16161D'; ctx.lineWidth = 3;
+          ctx.font = 'bold 14px monospace'; ctx.strokeText('z', 214, r.top + 10 - zy); ctx.fillText('z', 214, r.top + 10 - zy);
+          ctx.font = 'bold 19px monospace'; ctx.strokeText('Z', 228, r.top - 4 - zy); ctx.fillText('Z', 228, r.top - 4 - zy);
+          ctx.restore();
+        }
+      }
+      // ---------- Vitrina de trofeos ----------
+      function v50OpenShowcase() {
+        const m = document.getElementById('vt-modal'); if (!m) return;
+        const r = curRank();
+        const got = V50_TROPHIES.filter(function (t) { return r >= t[2]; }).length;
+        document.getElementById('vt-sub').textContent = got + ' de ' + V50_TROPHIES.length + ' trofeos. Cada rango nuevo desbloquea más.';
+        document.getElementById('vt-list').innerHTML = V50_TROPHIES.map(function (t) {
+          const on = r >= t[2];
+          return '<div class="vt-item' + (on ? '' : ' off') + '"><img src="' + V50_BASE + 'trofeo_' + t[0] + '.webp' + V50_Q + '" alt="" loading="lazy" decoding="async"><b>' + escHtml(t[1]) + '</b><em>' + (on ? '✓ Desbloqueado' : '🔒 ' + escHtml(RANKS[t[2]].name)) + '</em></div>';
+        }).join('');
+        m.hidden = false;
+      }
+      function v50TrophiesAt(i) { return V50_TROPHIES.filter(function (t) { return t[2] === i; }).map(function (t) { return '🏆 Trofeo para la vitrina: ' + t[1]; }); }
+      document.addEventListener('click', function (e) {
+        const t = e.target; if (!t || !t.closest) return;
+        if (t.closest('[data-action="open-showcase"]')) { v50OpenShowcase(); return; }
+        if (t.id === 'vt-modal' || t.closest('[data-vt="close"]')) { const m = document.getElementById('vt-modal'); if (m) m.hidden = true; return; }
+        const gb = t.closest('[data-v50g]');
+        if (gb && state) { state.pet = Object.assign({}, PET_DEFAULT, state.pet || {}); const g = gb.getAttribute('data-v50g'); const was = state.pet.gender === 'f' ? 'f' : 'm';
+          state.pet.gender = g; if (g !== was && (state.pet.name === 'Leo' || state.pet.name === 'Lea')) { state.pet.name = g === 'f' ? 'Lea' : 'Leo'; const pn = document.getElementById('in-petname'); if (pn) pn.value = state.pet.name; }
+          saveState(); syncPetToIndex(); applyPetUI(); renderPetSettings(); drawScene(); return; }
+        const cb = t.closest('[data-v50coat]');
+        if (cb && state) { state.pet = Object.assign({}, PET_DEFAULT, state.pet || {}); state.pet.coat = cb.getAttribute('data-v50coat'); saveState(); syncPetToIndex(); applyPetUI(); renderPetSettings(); drawScene(); return; }
+        const cr = t.closest('[data-crg]');
+        if (cr) { V50_CRG = cr.getAttribute('data-crg'); document.querySelectorAll('[data-crg]').forEach(function (b) { b.classList.toggle('on', b === cr); });
+          const pn = document.getElementById('cr-pet'); if (pn && (pn.value === 'Leo' || pn.value === 'Lea' || !pn.value)) pn.value = V50_CRG === 'f' ? 'Lea' : 'Leo'; }
+      });
+      var V50_CRG = 'm'; // género elegido al crear el perfil
+      function v50RenderLook() { // Ajustes: Leo/Lea y color de pelaje con retratos reales
+        const gb = document.getElementById('sw-gender'), cb = document.getElementById('sw-coat');
+        if (!v50On() || !gb || !cb) return;
+        const p = v50Pet(), kind = petKind(), r = curRank();
+        gb.innerHTML = [['m', kind === 'leo' ? 'Leo' : 'Macho'], ['f', kind === 'leo' ? 'Lea' : 'Hembra']].map(function (x) {
+          return '<button type="button" data-v50g="' + x[0] + '" class="pl-sw' + ((p.gender === 'f' ? 'f' : 'm') === x[0] ? ' on' : '') + '"><canvas width="83" height="56"></canvas><span>' + x[1] + '</span></button>';
+        }).join('');
+        gb.querySelectorAll('[data-v50g]').forEach(function (b) { v50PortraitInto(b.querySelector('canvas'), v50NameFor(kind, b.getAttribute('data-v50g'), p.coat, r)); });
+        const row = document.getElementById('coat-row'); if (row) row.hidden = kind !== 'leo';
+        cb.innerHTML = V50_COATS.map(function (c) {
+          return '<button type="button" data-v50coat="' + c[0] + '" class="pl-sw' + (v50Coat(p.coat) === c[0] ? ' on' : '') + '" aria-label="Pelaje ' + c[1] + '"><canvas width="83" height="56"></canvas><span>' + c[1] + '</span></button>';
+        }).join('');
+        cb.querySelectorAll('[data-v50coat]').forEach(function (b) { v50PortraitInto(b.querySelector('canvas'), v50NameFor('leo', p.gender, b.getAttribute('data-v50coat'), r)); });
+      }
+      v50Load();
       function drawScene() { // v40: si algo de la animación nueva falla, se apaga y se dibuja como v38; nunca corta initUI/bootUI
         try { drawScene_v39(); }
         catch (e) { if (!V40.anim) { v40Fail('escena', e); try { drawScene_v39(); } catch (e2) { v40Log(e2, 'escena v38'); } } else if (V40.errs < 20) v40Log(e, 'escena'); }
@@ -4806,9 +4988,11 @@
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         ctx.imageSmoothingEnabled = false;
-        const W = canvas.width, H = canvas.height;
+        const W = 320, H = 192; ctx.setTransform(canvas.width / 320, 0, 0, canvas.height / 192, 0, 0); // v50: lienzo 3× (el fondo sigue en píxeles de 320×192)
         const mood = getMood();
         const key = spriteFor(mood);
+        let S50 = null; try { S50 = v50Cur(); if (S50 && Math.floor(tick) % 40 === 0) v50Preload(); } catch (e) { S50 = null; }
+        if (mood === 'sleep' && S50) { v50Sleep(ctx, S50); drawParticles(ctx); if (lastPortraitMood !== key) { lastPortraitMood = key; drawPortrait(); } return; }
 
         if (mood === 'sleep') { drawSleepScene(ctx, W, H); drawParticles(ctx); if (lastPortraitMood !== key) { lastPortraitMood = key; drawPortrait(); } return; }
 
@@ -4865,24 +5049,30 @@
         px(ctx, 160 - shW / 2 + shakeX, floorY - 3, shW, 4, '#16161D');
         ctx.restore();
 
-        const kindV = petKind(), modeKey = beastKey && ok(IMG[beastKey]) ? beastKey : key;
-        const realV = poseKey(modeKey, kindV);
-        let v39k = null; // v39: cuadro animado (respirar/parpadeo/feliz/pesa/cansado) o null · v40: protegido
-        if (!V40.anim) { try { v39k = v39SceneKey(mood, kindV); } catch (e) { v40Fail('anim', e); v39k = null; } }
-        let im = null;
-        if (v39k) { try { im = makeSprite(v39k, null); } catch (e) { v40Fail('anim', e); im = null; } if (!im) v39k = null; }
-        if (!im) im = SPR(modeKey);
-        if (im && !v39k) im = scaleSprite(im, rankScale(ok(IMG[realV]) ? realV : modeKey));
-        if (v39k && im) { bob = 0; shakeX = 0; } else if (!im) V39.last = null;
-        squash = 1; scale = 1; // v39: nada de estirar el sprite (pixel exacto)
-        if (kindV !== 'leo' && mood === 'bonus') bob = jumpUp ? 12 : 0; // v34: otras mascotas saltan con su pose normal
-        let topY = 40, cx = 160;
-        if (im) {
-          const w = Math.round(im.width * scale), h = Math.round(im.height * squash * scale);
-          const x = Math.round(W / 2 - w / 2) + shakeX;
-          const y = floorY - h + (mood === 'strict' ? 0 : -Math.max(0, bob));
-          topY = y + Math.round((im._padTop || 0) * squash * scale); cx = x + w / 2; // _padTop: margen para el gorro
-          ctx.drawImage(im, x, y, w, h);
+        const kindV = petKind();
+        let v39k = null, topY = 40, cx = 160;
+        if (S50) { // v50: Leo/Lea/mascota con el estilo nuevo
+          const r50 = v50Draw(ctx, S50, v50StateFor(mood, v39Now()), v39Now(), 160 + shakeX, floorY, V50_K);
+          topY = r50.top; v39k = 'v50'; bob = 0;
+        } else {
+          const modeKey = beastKey && ok(IMG[beastKey]) ? beastKey : key;
+          const realV = poseKey(modeKey, kindV);
+          // v39: cuadro animado (respirar/parpadeo/feliz/pesa/cansado) o null · v40: protegido
+          if (!V40.anim) { try { v39k = v39SceneKey(mood, kindV); } catch (e) { v40Fail('anim', e); v39k = null; } }
+          let im = null;
+          if (v39k) { try { im = makeSprite(v39k, null); } catch (e) { v40Fail('anim', e); im = null; } if (!im) v39k = null; }
+          if (!im) im = SPR(modeKey);
+          if (im && !v39k) im = scaleSprite(im, rankScale(ok(IMG[realV]) ? realV : modeKey));
+          if (v39k && im) { bob = 0; shakeX = 0; } else if (!im) V39.last = null;
+          squash = 1; scale = 1; // v39: nada de estirar el sprite (pixel exacto)
+          if (kindV !== 'leo' && mood === 'bonus') bob = jumpUp ? 12 : 0; // v34: otras mascotas saltan con su pose normal
+          if (im) {
+            const w = Math.round(im.width * scale), h = Math.round(im.height * squash * scale);
+            const x = Math.round(W / 2 - w / 2) + shakeX;
+            const y = floorY - h + (mood === 'strict' ? 0 : -Math.max(0, bob));
+            topY = y + Math.round((im._padTop || 0) * squash * scale); cx = x + w / 2; // _padTop: margen para el gorro
+            ctx.drawImage(im, x, y, w, h);
+          }
         }
 
         // Efectos según ánimo
@@ -6956,6 +7146,13 @@
 
       // ---------- tarjeta de rango (Logros) e indicador en el inicio ----------
       function drawPetOn(cv, ri, kind, wear, bg) {
+        try { const S5 = v50Cur(ri, kind); // v50
+          if (S5) { if (!cv._v50) { cv.width *= 3; cv.height *= 3; cv._v50 = 1; }
+            const g5 = cv.getContext('2d'); g5.imageSmoothingEnabled = false; g5.clearRect(0, 0, cv.width, cv.height);
+            if (bg !== false) { if (ok(IMG.bg)) g5.drawImage(IMG.bg, 0, 0, cv.width, cv.height); else { g5.fillStyle = '#C4CCD8'; g5.fillRect(0, 0, cv.width, cv.height); } }
+            v50Draw(g5, S5, 'reposo', 0, cv.width / 2, cv.height - 12, V50_K * cv.height / 192, 0); return; }
+        } catch (e) {}
+        if (cv._v50) { cv.width /= 3; cv.height /= 3; cv._v50 = 0; }
         const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
         g.clearRect(0, 0, cv.width, cv.height);
         if (bg !== false) { if (ok(IMG.bg)) g.drawImage(IMG.bg, 0, 0, cv.width, cv.height); else { g.fillStyle = '#C4CCD8'; g.fillRect(0, 0, cv.width, cv.height); } }
@@ -7015,6 +7212,7 @@
       let v46Gifts = [];
       function v46RankGifts(from, to) {
         v46Gifts = [];
+        if (v50On()) return; // v50: la cinta, la medalla y la corona ya vienen dibujadas en cada forma
         try {
           state.pet = state.pet || {}; const w = state.pet.wear = state.pet.wear || {};
           for (let i = from + 1; i <= to; i++) {
@@ -7030,7 +7228,7 @@
         const R = RANKS[to];
         document.getElementById('rk-cel-name').textContent = R.icon + ' ' + R.name;
         document.getElementById('rk-cel-sub').textContent = PET() + ' ' + (RANKS[from].form !== R.form ? 'evolucionó' : 'subió de rango') + ': ' + RANKS[from].name + ' → ' + R.name + '. ' + R.txt;
-        const items = v46Gifts.slice(); v46Gifts = []; for (let i = from + 1; i <= to; i++) rankUnlocks(i).forEach(function (u) { items.push(u); });
+        const items = v46Gifts.slice(); v46Gifts = []; for (let i = from + 1; i <= to; i++) (v50On() ? v50TrophiesAt(i).concat(rankUnlocks(i).filter(function (u) { return !SLOTS.some(function (sl) { return Object.keys(WEAR[sl[0]]).some(function (k) { return k !== 'none' && u.indexOf(WEAR[sl[0]][k].name) !== -1; }); }); })) : rankUnlocks(i)).forEach(function (u) { items.push(u); });
         document.getElementById('rk-cel-list').innerHTML = items.length ? items.map(function (u) { return '<li>' + escHtml(u) + '</li>'; }).join('') : '';
         md.hidden = false; md.classList.remove('in'); void md.offsetWidth; md.classList.add('in');
         celebrationSound();
@@ -7042,7 +7240,8 @@
         const sil = {};
         function silhouette(im) { if (sil[im.width + 'x' + im.height]) return sil[im.width + 'x' + im.height]; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); sil[im.width + 'x' + im.height] = c; return c; }
         const o = Object.assign(petOpts(), { kind: petKind(), wear: effWear() });
-        function spr(ri) { const real = poseKey('happy', o.kind, ri); const im = makeSprite(real, Object.assign({}, o, { rank: ri })); return im ? scaleSprite(im, rankScale(real, ri) * 0.95) : null; }
+        function spr(ri) { try { const S5 = v50Cur(ri); if (S5) { const k = V50_K * cv.height / 192 * 0.95, M = S5.meta, c = document.createElement('canvas'); c.width = Math.ceil(M.fw * k); c.height = Math.ceil(M.feet * k) + 1; v50Draw(c.getContext('2d'), S5, 'celebrando', 0, M.cx * k, M.feet * k, k, 2); return c; } } catch (e) {} // v50
+          const real = poseKey('happy', o.kind, ri); const im = makeSprite(real, Object.assign({}, o, { rank: ri })); return im ? scaleSprite(im, rankScale(real, ri) * 0.95) : null; }
         const A = spr(from), B = spr(to);
         if (celAnim) cancelAnimationFrame(celAnim);
         function frame(t) {
@@ -8065,6 +8264,10 @@
       function drawPortraitInto(cv, k, o) {
         const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, cv.width, cv.height);
         o = o || petOpts();
+        try { // v50: retrato del estilo nuevo desde el atlas
+          if (v50On()) { const P = state && CURRENT_USER ? v50Pet() : {};
+            if (v50PortraitInto(cv, v50NameFor(o.kind || 'leo', o.gender != null ? o.gender : P.gender, o.coat != null ? o.coat : P.coat, o.rank != null ? o.rank : (CURRENT_USER ? curRank() : 3)))) return; }
+        } catch (e) {}
         let real = poseKey(k, o.kind || 'leo', o.rank != null ? o.rank : curRank()); if (!ok(IMG[real])) real = k;
         const im = makeSprite(real, o); if (!im) return;
         const sc = Math.min(cv.width / im.width, cv.height / im.height);
@@ -8100,7 +8303,7 @@
             if (!(w > 20 && w < 400)) w = null; if (!(g > 20 && g < 400)) g = null;
             data = freshState(w, g);
           }
-          data.pet = Object.assign({}, PET_DEFAULT, data.pet || {}, { name: pet });
+          data.pet = Object.assign({}, PET_DEFAULT, data.pet || {}, { name: pet }, (data.pet && data.pet.gender) ? {} : { gender: V50_CRG }); // v50
           if (data.origin === 'v25' && !data.gym && !(data.history || []).length) data.gym = { name: '', city: '' }; // v38: perfil nuevo sin gimnasio
           if (!lsSet(key, JSON.stringify(data))) { err.textContent = 'No pude guardar en este teléfono (¿modo privado?).'; return; }
           PROF.users.push({ id: id, name: name, salt: salt, hash: hash, askPass: false, pet: data.pet, created: Date.now() });
@@ -8156,6 +8359,7 @@
         renderSleep(); renderWeightChart();
       }
       function renderPetSettings() {
+        try { v50RenderLook(); } catch (e) {} // v50
         const o = petOpts();
         const fBox = document.getElementById('sw-fur');
         if (fBox) {
@@ -8401,7 +8605,18 @@
         g.clearRect(0, 0, cv.width, cv.height);
         g.drawImage(_liDisk.shadow, 0, 0); g.drawImage(_liDisk.fill, 0, 0);
         const P = LI.pet;
-        if (P && P.img) {
+        let S5 = null; // v50: la intro muestra el personaje nuevo del último perfil (si su hoja ya está en el teléfono)
+        try { if (v50On()) { const uid = CURRENT_USER || (PROF && PROF.last), u = uid && findUser(uid); const pp = (u && u.pet) || (state && state.pet) || {};
+          const SS = v50Sheet(v50NameFor(pp.kind || 'leo', pp.gender, pp.coat, u && u.rank >= 0 ? u.rank : 0)); if (SS && SS.st === 'ready') S5 = SS; } } catch (e) { S5 = null; }
+        if (S5) {
+          const t = now - LI.t0, ht = now - LI.hopAt, cel = !RM && !!LI.hopAt && ht >= 0 && ht < 1440;
+          const T = _liDisk.tmp; T.width = cv.width; T.height = cv.height;
+          const tg = T.getContext('2d');
+          v50Draw(tg, S5, cel ? 'celebrando' : 'reposo', cel ? ht : t, cv.width / 2, 192, (cv.height * 0.8) / S5.meta.feet);
+          tg.globalCompositeOperation = 'destination-in'; tg.drawImage(_liDisk.mask, 0, 0); tg.globalCompositeOperation = 'source-over';
+          g.drawImage(T, 0, 0);
+          if (cel) LI.curled = true; LI.blinked = true;
+        } else if (P && P.img) {
           const t = now - LI.t0, ht = now - LI.hopAt;
           const HOP = [26, 12, 0, -8, -4, 0, -3, 0]; // salto de entrada por pasos (80 ms c/u)
           let dy = 0;

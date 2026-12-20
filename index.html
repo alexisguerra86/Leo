@@ -18,7 +18,7 @@
       window.__leoLog = function (m) {
         try {
           var L = rd(LOGK, []); if (!Array.isArray(L)) L = [];
-          L.push({ t: new Date().toISOString(), v: 'v44', m: String(m || '?').slice(0, 300) });
+          L.push({ t: new Date().toISOString(), v: 'v45', m: String(m || '?').slice(0, 300) });
           while (L.length > 15) L.shift(); wr(LOGK, L);
         } catch (e) {}
       };
@@ -33,7 +33,7 @@
         if (B.force) B.safe = Math.max(B.safe || 0, 1);
         window.__leoSafe = (B.safe || 0) > 0;
         if (B.safe > 0 && !B.force) B.safe--;
-        B.st = 'starting'; B.v = 'v44'; B.at = new Date().toISOString(); wr(BK, B);
+        B.st = 'starting'; B.v = 'v45'; B.at = new Date().toISOString(); wr(BK, B);
       } catch (e) { window.__leoSafe = false; }
       // cerrar o recargar la página a propósito no cuenta como caída (una caída real no alcanza a avisar)
       window.addEventListener('pagehide', function () { try { var b = rd(BK, {}) || {}; if (b.st === 'starting') { b.st = 'left'; wr(BK, b); } } catch (e) {} });
@@ -606,6 +606,22 @@
     .gd-search{width:100%}
     .gd-rows{display:flex;flex-direction:column;gap:6px}
     .gd-rows.all{max-height:420px;overflow-y:auto}
+    /* v45: modo principiante */
+    .beg{display:none}
+    .lv-new .beg{display:block}
+    .lv-new .adv{display:none!important}
+    .lv-new .st-chk{margin-left:auto}
+    .lv-new .v38-tools{grid-template-columns:1fr}
+    .lv-new .kpi-row{grid-template-columns:1fr}
+    .ob-lv{border:2px solid #182442;border-radius:12px;background:#F1F5F9;font-size:12px;font-weight:900;padding:10px 6px;color:#0F172A;box-shadow:0 2px 0 #182442}
+    .ob-lv.on{background:#FDE68A}
+    .bg-tip{background:#FEF3C7;border:2px solid #182442;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:800;color:#1E293B;line-height:1.4}
+    .bg-q{border:2px solid #182442;border-radius:12px;background:#fff;padding:0}
+    .bg-q summary{cursor:pointer;list-style:none;padding:9px 10px;font-size:12.5px;font-weight:900;color:#182442}
+    .bg-q summary::-webkit-details-marker{display:none}
+    .bg-q summary::after{content:'›';float:right;transition:transform .15s}
+    .bg-q[open] summary::after{transform:rotate(90deg)}
+    .bg-q p{margin:0;padding:0 10px 10px;font-size:12px;font-weight:700;color:#334155;line-height:1.45}
     .gd-more{width:100%;margin-top:6px;background:#F1F5F9;border:2px solid #182442;border-radius:12px;padding:9px 10px;font-size:12px;font-weight:900;color:#182442;box-shadow:0 2px 0 #182442}
     .gd-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;border:2px solid #182442;border-radius:12px;padding:5px 8px 5px 5px;min-height:56px}
     .gd-th{flex:0 0 auto;width:46px;height:46px;border:2px solid #CBD5E1;border-radius:9px;overflow:hidden;position:relative;background:#fff;display:flex;align-items:center;justify-content:center}
@@ -1065,7 +1081,7 @@
         </div>
       </div>
 
-      <div class="tama-card p-3 space-y-2" id="phase-card">
+      <div class="tama-card p-3 space-y-2 adv" id="phase-card">
         <div class="flex items-center justify-between">
           <span class="text-xs font-black text-slate-900">🎯 Fase Semanal <span id="gym-phase-sfx" class="gym-sfx"></span></span>
           <span id="phase-desc" class="text-[11px] font-extrabold text-blue-700">90s serie · 2:30 cambio</span>
@@ -1078,6 +1094,21 @@
         <div id="ph-off" class="lx-sub" hidden>Fases apagadas: cada ejercicio usa su propio rango de reps y su descanso. Puedes activarlas en 🛠️ Editar rutina.</div>
       </div>
 
+      <!-- v45: modo principiante -->
+      <div class="tama-card p-3 space-y-2 beg" id="beg-card">
+        <h2 class="text-sm font-black text-slate-900">🐣 Primeros pasos con Leo</h2>
+        <div class="bg-tip">Las primeras semanas la meta es aprender la técnica, no levantar mucho. Elige pesos con los que hagas todas las repeticiones bien y sin dolor. Leo crece igual. 🐾</div>
+        <details class="bg-q"><summary>¿Qué es una serie?</summary><p>Una tanda de repeticiones seguidas. Si tu rutina dice 3 × 12, haces 12 repeticiones, descansas y repites eso 3 veces.</p></details>
+        <details class="bg-q"><summary>¿Y una repetición?</summary><p>Un movimiento completo: subir y bajar la pesa una vez. En la app aparece como "reps".</p></details>
+        <details class="bg-q"><summary>¿Cuánto peso uso?</summary><p>Parte liviano. Si llegas a la última repetición con buena técnica y sientes que podrías hacer 2 o 3 más, es el peso correcto. Si te sobran muchas, sube un poco la próxima vez. Si no alcanzas a terminar, baja.</p></details>
+        <details class="bg-q"><summary>¿Cuánto descanso entre series?</summary><p>Entre 1 y 2 minutos. No tienes que contarlo: cuando tocas ✓ en una serie, Leo parte el cronómetro y te avisa cuando toca volver.</p></details>
+        <details class="bg-q"><summary>¿Cómo anoto lo que hice?</summary><p>Escribe los kilos y las repeticiones de cada serie y toca ✓. Al terminar, toca 💾 Guardar Sesión. Cada entreno guardado le da experiencia a Leo para crecer.</p></details>
+        <details class="bg-q"><summary>¿Cómo sé si lo hago bien?</summary><p>Busca el ejercicio en 📖 Guías de técnica, más abajo. Ahí ves la posición inicial, la final y los errores más comunes. Si tienes dudas, pregúntale al profe del gimnasio: para eso está.</p></details>
+        <details class="bg-q"><summary>¿Tengo que calentar?</summary><p>Sí. 5 a 10 minutos de bici o caminata, y una primera serie muy liviana del primer ejercicio para que el cuerpo entre en calor.</p></details>
+        <details class="bg-q"><summary>¿Es normal que me duela?</summary><p>Sentir los músculos cansados o adoloridos uno o dos días después es normal al empezar. Un dolor agudo, o en las articulaciones, no lo es: para, baja el peso y, si sigue, consulta a un profesional.</p></details>
+        <div class="lx-sub">Cuando te sientas cómodo, apaga el modo principiante en ⚙️ Ajustes y aparecen las herramientas avanzadas (fases, 1RM, RPE, calculadora de discos).</div>
+      </div>
+
       <div class="tama-card p-3 space-y-2.5">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-black text-slate-900">📅 Rutina Semanal</h2>
@@ -1088,8 +1119,8 @@
           <span class="text-[11px] font-black text-slate-600 shrink-0">Nombre del día:</span>
           <input type="text" id="day-title" placeholder="Ej: Trote, natación, kettlebell en casa" class="flex-1 bg-white border-2 border-[#182442] rounded-xl px-2.5 py-1.5 text-xs font-bold" />
         </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div class="bg-blue-50 border-2 border-[#182442] rounded-xl p-2 text-center">
+        <div class="grid grid-cols-3 gap-2 kpi-row">
+          <div class="bg-blue-50 border-2 border-[#182442] rounded-xl p-2 text-center adv">
             <div class="text-[9.5px] font-black uppercase text-slate-500">Tonelaje</div>
             <div id="kpi-tonnage" class="text-sm font-black text-blue-700">12.162 kg</div>
           </div>
@@ -1097,14 +1128,14 @@
             <div class="text-[9.5px] font-black uppercase text-slate-500">Series · Reps</div>
             <div id="kpi-sets" class="text-sm font-black text-emerald-700">24 · 268</div>
           </div>
-          <div class="bg-amber-50 border-2 border-[#182442] rounded-xl p-2 text-center">
+          <div class="bg-amber-50 border-2 border-[#182442] rounded-xl p-2 text-center adv">
             <div class="text-[9.5px] font-black uppercase text-slate-500">Mejor 1RM</div>
             <div id="kpi-1rm" class="text-sm font-black text-amber-700">93,3 kg</div>
           </div>
         </div>
         <div class="v38-tools">
           <button type="button" data-rb="open" class="tama-btn bg-amber-300 text-slate-950">🛠️ Editar rutina</button>
-          <button type="button" data-pc="open" class="tama-btn bg-sky-200 text-slate-950">🏋️ Calculadora de discos</button>
+          <button type="button" data-pc="open" class="tama-btn bg-sky-200 text-slate-950 adv">🏋️ Calculadora de discos</button>
         </div>
         <div id="wake-chip" class="wk-chip" hidden>☀️ Pantalla encendida mientras entrenas</div>
       </div>
@@ -1448,6 +1479,10 @@
 
     <!-- PESTAÑA 5: AJUSTES -->
     <section id="panel-ajustes" class="hidden space-y-3">
+      <div class="tama-card p-4 space-y-2"><!-- v45 -->
+        <label class="pl-toggle" for="in-beginner"><span class="text-sm font-black">🐣 Modo principiante</span><input type="checkbox" id="in-beginner" /></label>
+        <div class="lx-sub">Para quien recién empieza en el gimnasio: esconde lo avanzado (fases, 1RM, tonelaje, RPE y calculadora de discos) y muestra una guía de primeros pasos en Entrenar.</div>
+      </div>
       <div class="tama-card p-4 space-y-3" id="pet-card">
         <h2 class="text-base font-black">🐾 Mi mascota</h2>
         <div class="pl-preview"><canvas id="pet-preview" width="240" height="200" class="pixel-canvas"></canvas></div>
@@ -1616,6 +1651,8 @@
       <div class="tama-card p-4 space-y-2.5">
         <h2 id="ob-title" class="text-base font-black">🏟️ ¿Dónde y cómo vas a entrenar?</h2>
         <div class="lx-sub">Paso rápido y opcional. Todo se puede cambiar después en Ajustes.</div>
+        <div class="lx-lbl">🐣 ¿Es tu primera vez en el gimnasio?</div>
+        <div class="lx-g2"><button type="button" class="ob-lv" data-ob-lvl="new">🐣 Sí, recién empiezo</button><button type="button" class="ob-lv" data-ob-lvl="exp">💪 No, ya entreno</button></div>
         <div class="lx-g2">
           <div><label class="lx-lbl" for="ob-gym">Tu gimnasio</label><input type="text" id="ob-gym" maxlength="40" class="lx-in" placeholder="Ej: Smart Fit Centro" /></div>
           <div><label class="lx-lbl" for="ob-city">Ciudad</label><input type="text" id="ob-city" maxlength="40" class="lx-in" placeholder="Opcional" /></div>
@@ -2600,6 +2637,7 @@
       // ---------- Ajustes: gimnasio, rutina, en el gimnasio ----------
       function v38RenderSettings() {
         if (!state || !state.plan) return;
+        try { v45ApplyLevel(); } catch (e) {} // v45
         v38Brand();
         const sum = document.getElementById('plan-sum');
         if (sum) {
@@ -2905,10 +2943,27 @@
         const t = list[i]; list[i] = list[j]; list[j] = t; saveState(); rbRender(); renderWorkouts();
       }
       // ---------- Onboarding de perfil nuevo ----------
-      var obTpl = null;
+      var obTpl = null, obLvl = null; // v45: obLvl = 'new' (principiante) | 'exp'
+      function v45ObLvlUI() { document.querySelectorAll('[data-ob-lvl]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-ob-lvl') === obLvl); }); }
+      function v45ApplyLevel() {
+        const on = !!(state && state.beginner);
+        document.documentElement.classList.toggle('lv-new', on);
+        const cb = document.getElementById('in-beginner'); if (cb) cb.checked = on;
+      }
+      document.addEventListener('click', function (e) {
+        const b = e.target && e.target.closest && e.target.closest('[data-ob-lvl]'); if (!b) return;
+        obLvl = b.getAttribute('data-ob-lvl');
+        if (obLvl === 'new' && !obTpl) { obTpl = 'fullbody3'; v38ObRender(); } // sugiere cuerpo completo
+        v45ObLvlUI();
+      });
+      document.addEventListener('change', function (e) {
+        if (!e.target || e.target.id !== 'in-beginner') return;
+        state.beginner = !!e.target.checked; saveState(); v45ApplyLevel();
+        speak(state.beginner ? '¡Modo principiante activado! Escondí lo avanzado y te dejé una guía de primeros pasos en Entrenar. 🐣' : 'Modo principiante apagado: ya tienes fases, 1RM, RPE y la calculadora de discos. 💪');
+      });
       function v38OpenOnboarding() {
         const m = document.getElementById('ob-modal'); if (!m) return;
-        obTpl = null;
+        obTpl = null; obLvl = null; v45ObLvlUI();
         const g = document.getElementById('ob-gym'), c = document.getElementById('ob-city'); if (g) g.value = gymName(); if (c) c.value = state.gym.city || '';
         v38ObRender(); m.hidden = false;
       }
@@ -2919,11 +2974,13 @@
       function v38ObFinish(skip) {
         const m = document.getElementById('ob-modal'); if (m) m.hidden = true;
         if (skip) { speak('¡Listo! Cuando quieras, define tu gimnasio y tu rutina en Ajustes. 🐾'); return; }
+        if (obLvl) { state.beginner = obLvl === 'new'; v45ApplyLevel(); } // v45
+        if (obLvl === 'new' && !obTpl) obTpl = 'fullbody3'; // v45: quien recién empieza parte con cuerpo completo
         const g = (document.getElementById('ob-gym').value || '').trim().slice(0, 40), c = (document.getElementById('ob-city').value || '').trim().slice(0, 40);
         state.gym = { name: g, city: c };
         if (obTpl && obTpl !== 'none') v38ApplyTemplate(obTpl, false);
         saveState(); v38RenderSettings(); v38Brand();
-        speak('¡Bienvenido' + (g ? ' a ' + g : '') + '! ' + (obTpl && obTpl !== 'none' ? 'Tu rutina ya está en Entrenar. 💪' : 'Arma tu rutina con 🛠️ Editar rutina. 💪'));
+        speak('¡Bienvenido' + (g ? ' a ' + g : '') + '! ' + (obTpl && obTpl !== 'none' ? 'Tu rutina ya está en Entrenar. 💪' : 'Arma tu rutina con 🛠️ Editar rutina. 💪') + (state.beginner ? ' Te dejé una guía de primeros pasos ahí mismo. 🐣' : ''));
       }
       // ---------- eventos ----------
       document.addEventListener('click', function (e) {
@@ -3107,10 +3164,14 @@
         return 'respirar';
       }
       // clave del cuadro que toca ahora para la tarjeta principal (o null → dibujo de siempre)
+      // v44: sed, regaño, recuperación, sueño previo y bonus solo tienen dibujo de adulto; bebé, joven y bestia usan sus propias tiras
+      var V44_FORM_LOOKS = { leo_baby: 1, leo_joven: 1, leo_bestia: 1 };
+      var V44_MOOD_ANIM = { thirsty: 'cansado', recovery: 'cansado', sleepy: 'cansado', strict: 'respirar', bonus: 'feliz' };
       function v39SceneKey(mood, kind) {
         const now = v39Now(), look = v39Look(kind);
         if (!look) return null;
         let anim = v39AnimFor(mood, now);
+        if (!anim && V44_FORM_LOOKS[look] && V44_MOOD_ANIM[mood]) anim = V44_MOOD_ANIM[mood]; // v44: Leo no "crece" de golpe al tener sed, etc.
         if (!anim) { V39.last = null; return null; }
         const S = v39Strip(look, anim); if (!S || S.st !== 'ready') { v39Preload(look); V39.last = null; return null; }
         if (V39.cur.anim !== anim || V39.cur.look !== look) { V39.cur = { anim: anim, t0: now, look: look }; if (anim === 'respirar') V39.nextBlink = now + 1500 + Math.random() * 1500; }
@@ -3327,7 +3388,7 @@
       }
       // ---------- Acerca de ----------
       function v39AboutHTML() {
-        return '<div class="ab-row"><b>Leo FitCoach v44</b> · tu coach fitness con mascota pixel art. Todo se guarda en este teléfono (y en tu nube si la activas).</div>' +
+        return '<div class="ab-row"><b>Leo FitCoach v45</b> · tu coach fitness con mascota pixel art. Todo se guarda en este teléfono (y en tu nube si la activas).</div>' +
           '<details class="lm2"><summary>📚 Créditos y licencias</summary>' +
           '<div class="ab-txt"><p><b>Catálogo de ejercicios</b> (1.324 ejercicios: nombres, equipo, músculos y pasos en español): datos y textos de <b>exercises-dataset</b> de Hasan Emir Yıldırım (github.com/hasaneyldrm/exercises-dataset), con licencia MIT. Cambios nuestros: nombres al español de Chile, equipo y músculos adaptados al mapa de Leo FitCoach.</p>' +
           '<p>No se usa ninguna imagen ni GIF de ese repositorio (ese material es de Gym visual y no es parte de la licencia MIT).</p>' +
@@ -3389,7 +3450,7 @@
         let L = []; try { L = JSON.parse(localStorage.getItem('leo_err_log') || '[]') || []; } catch (e) {}
         let B = {}; try { B = JSON.parse(localStorage.getItem('leo_boot') || '{}') || {}; } catch (e) {}
         let used = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); used += k.length + (localStorage.getItem(k) || '').length; } } catch (e) {}
-        return 'Leo FitCoach v42 · ' + (navigator.userAgent || '') + '\nModo app de inicio: ' + (!!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 'sí' : 'no') +
+        return 'Leo FitCoach v45 · ' + (navigator.userAgent || '') + '\nModo app de inicio: ' + (!!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 'sí' : 'no') +
           '\nModo seguro: ' + (V40.safe ? 'sí' : 'no') + (V40.anim && !V40.safe ? ' (animación apagada en esta sesión por un error)' : '') + ' · arranques caídos: ' + (B.crashes || 0) +
           '\nDatos guardados: ' + Math.round(used / 1024) + ' K caracteres\nErrores (' + L.length + '):\n' + (L.length ? L.map(function (x) { return x.t.slice(5, 16).replace('T', ' ') + ' ' + x.v + ' · ' + x.m; }).join('\n') : '— ninguno —');
       }
@@ -4896,7 +4957,7 @@
         if (mood === 'thirsty') {
           // gotas que caen de la botella y sudor
           const dy = Math.round((tick * 1.6) % 26);
-          px(ctx, 214, topY + 112 + dy, 3, 5, '#7DD3FC'); px(ctx, 215, topY + 110 + dy, 1, 2, '#7DD3FC');
+          if (!v39k) { px(ctx, 214, topY + 112 + dy, 3, 5, '#7DD3FC'); px(ctx, 215, topY + 110 + dy, 1, 2, '#7DD3FC'); } // v44: la botella solo está en el dibujo de adulto
           const sy = Math.round((tick * 0.5) % 10);
           px(ctx, 126, topY + 20 + sy, 4, 6, '#BAE6FD'); px(ctx, 127, topY + 18 + sy, 2, 2, '#BAE6FD');
           // sol calorón
@@ -5102,7 +5163,7 @@
                   '<h3 class="text-xs font-black text-slate-900">' + (exIdx + 1) + '. ' + ex.name + '</h3>' +
                   badgeHTML +
                 '</div>' +
-                '<div class="text-[10.5px] font-extrabold text-blue-700">1RM Est.: ' + v42F1(exBest1RM) + ' kg</div>' + v38ExMeta(ex, XC) +
+                '<div class="text-[10.5px] font-extrabold text-blue-700 adv">1RM Est.: ' + v42F1(exBest1RM) + ' kg</div>' + v38ExMeta(ex, XC) +
                 (function () {
                   if (deloadActive(sessionDateV())) { const mw = Math.max.apply(null, ex.sets.map(function (s) { return s.w || 0; }).concat([0])); return '<div class="sg-line sg-deload" data-sug="' + exIdx + '">🔻 Descarga: usa ~' + fmtW(rDown(mw * 0.6, ex.unit)) + ' ' + ex.unit + v42Cu(ex) + ' (−40%) con las mismas reps.</div>'; }
                   const sg = suggestLoad(ex.name, state.phase, undefined, XC.ov ? XC : undefined); return '<div class="sg-line sg-' + sg.kind + '" data-sug="' + exIdx + '">' + SUG_ICON[sg.kind] + ' ' + escHtml(sg.text) + '</div>'; })() +
@@ -7511,7 +7572,7 @@
           '<input type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="' + leoIn(s.w) + '" placeholder="' + (isDumbbell(ex) ? 'c/u' : 'kg') + '" data-ex="' + exIdx + '" data-set="' + sIdx + '" data-field="w" class="set-input st-w" aria-label="' + (isDumbbell(ex) ? 'Kg por mancuerna, serie ' : 'Peso serie ') + (sIdx + 1) + '" />' +
           v38UnitHTML(ex, exIdx, sIdx, eq) + '<span class="st-x">×</span>' + // v38: botón de discos en ejercicios con barra
           '<input type="number" inputmode="numeric" value="' + s.r + '" data-ex="' + exIdx + '" data-set="' + sIdx + '" data-field="r" class="set-input st-r" aria-label="Reps serie ' + (sIdx + 1) + '" />' +
-          '<button type="button" data-action="set-rpe" data-ex="' + exIdx + '" data-set="' + sIdx + '" class="st-rpe' + (rpe ? ' on' : '') + (rpeOpen === key ? ' open' : '') + '" aria-label="Esfuerzo RPE">' + (rpe ? 'RPE<b>' + rpe + '</b>' : 'RPE') + '</button>' +
+          '<button type="button" data-action="set-rpe" data-ex="' + exIdx + '" data-set="' + sIdx + '" class="st-rpe adv' + (rpe ? ' on' : '') + (rpeOpen === key ? ' open' : '') + '" aria-label="Esfuerzo RPE">' + (rpe ? 'RPE<b>' + rpe + '</b>' : 'RPE') + '</button>' +
           '<button type="button" data-action="set-done" data-ex="' + exIdx + '" data-set="' + sIdx + '" class="st-chk' + (done ? ' on' : '') + '" aria-label="' + (done ? 'Serie hecha' : 'Marcar serie hecha') + '" aria-pressed="' + done + '">✓</button>' +
           '<button type="button" data-action="del-set" data-ex="' + exIdx + '" data-set="' + sIdx + '" class="st-del" aria-label="Borrar serie">✕</button></div>';
         if (rpeOpen === key) {
@@ -7909,6 +7970,7 @@
         if (restRunning) stopRest();
         initUI();
         applyPetUI();
+        try { v45ApplyLevel(); } catch (e) {} // v45
         if (pendingHealth !== null) { const t = pendingHealth; pendingHealth = null; const rawEl = document.getElementById('shortcut-raw'); if (rawEl) rawEl.value = t; applyHealthText(t); }
         cloudRenderStatus(); cloudSync();
       }

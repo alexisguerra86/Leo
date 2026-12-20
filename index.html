@@ -18,7 +18,7 @@
       window.__leoLog = function (m) {
         try {
           var L = rd(LOGK, []); if (!Array.isArray(L)) L = [];
-          L.push({ t: new Date().toISOString(), v: 'v42', m: String(m || '?').slice(0, 300) });
+          L.push({ t: new Date().toISOString(), v: 'v44', m: String(m || '?').slice(0, 300) });
           while (L.length > 15) L.shift(); wr(LOGK, L);
         } catch (e) {}
       };
@@ -33,7 +33,7 @@
         if (B.force) B.safe = Math.max(B.safe || 0, 1);
         window.__leoSafe = (B.safe || 0) > 0;
         if (B.safe > 0 && !B.force) B.safe--;
-        B.st = 'starting'; B.v = 'v42'; B.at = new Date().toISOString(); wr(BK, B);
+        B.st = 'starting'; B.v = 'v44'; B.at = new Date().toISOString(); wr(BK, B);
       } catch (e) { window.__leoSafe = false; }
       // cerrar o recargar la página a propósito no cuenta como caída (una caída real no alcanza a avisar)
       window.addEventListener('pagehide', function () { try { var b = rd(BK, {}) || {}; if (b.st === 'starting') { b.st = 'left'; wr(BK, b); } } catch (e) {} });
@@ -3327,7 +3327,7 @@
       }
       // ---------- Acerca de ----------
       function v39AboutHTML() {
-        return '<div class="ab-row"><b>Leo FitCoach v42</b> · tu coach fitness con mascota pixel art. Todo se guarda en este teléfono (y en tu nube si la activas).</div>' +
+        return '<div class="ab-row"><b>Leo FitCoach v44</b> · tu coach fitness con mascota pixel art. Todo se guarda en este teléfono (y en tu nube si la activas).</div>' +
           '<details class="lm2"><summary>📚 Créditos y licencias</summary>' +
           '<div class="ab-txt"><p><b>Catálogo de ejercicios</b> (1.324 ejercicios: nombres, equipo, músculos y pasos en español): datos y textos de <b>exercises-dataset</b> de Hasan Emir Yıldırım (github.com/hasaneyldrm/exercises-dataset), con licencia MIT. Cambios nuestros: nombres al español de Chile, equipo y músculos adaptados al mapa de Leo FitCoach.</p>' +
           '<p>No se usa ninguna imagen ni GIF de ese repositorio (ese material es de Gym visual y no es parte de la licencia MIT).</p>' +

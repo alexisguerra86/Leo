@@ -7240,9 +7240,9 @@
         const sil = {};
         function silhouette(im) { if (sil[im.width + 'x' + im.height]) return sil[im.width + 'x' + im.height]; const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); sil[im.width + 'x' + im.height] = c; return c; }
         const o = Object.assign(petOpts(), { kind: petKind(), wear: effWear() });
-        function spr(ri) { try { const S5 = v50Cur(ri); if (S5) { const k = V50_K * cv.height / 192 * 0.95, M = S5.meta, c = document.createElement('canvas'); c.width = Math.ceil(M.fw * k); c.height = Math.ceil(M.feet * k) + 1; v50Draw(c.getContext('2d'), S5, 'celebrando', 0, M.cx * k, M.feet * k, k, 2); return c; } } catch (e) {} // v50
+        function spr(ri) { try { const S5 = v50Cur(ri); if (S5) { const k = V50_K * cv.height / 192 * 0.95, M = S5.meta, c = document.createElement('canvas'); c.width = Math.ceil(M.fw * k); c.height = Math.ceil(M.feet * k) + 1; v50Draw(c.getContext('2d'), S5, 'celebrando', 0, M.cx * k, M.feet * k, k, 2); c._v50 = 1; return c; } if (v50On()) { v50Sheet(v50NameFor(petKind(), (v50Pet() || {}).gender, (v50Pet() || {}).coat, ri)); return null; } } catch (e) {} // v50
           const real = poseKey('happy', o.kind, ri); const im = makeSprite(real, Object.assign({}, o, { rank: ri })); return im ? scaleSprite(im, rankScale(real, ri) * 0.95) : null; }
-        const A = spr(from), B = spr(to);
+        let A = spr(from), B = spr(to);
         if (celAnim) cancelAnimationFrame(celAnim);
         function frame(t) {
           const el = (t - t0) / 1000;
@@ -7250,6 +7250,7 @@
           g.fillStyle = '#1E3268'; g.fillRect(0, 0, cv.width, cv.height);
           // piso de píxeles
           for (let x = 0; x < cv.width; x += 8) { g.fillStyle = (x / 8) % 2 ? '#2A4694' : '#244085'; g.fillRect(x, cv.height - 14, 8, 14); }
+          if (v50On() && !(A && A._v50 && B && B._v50)) { A = (A && A._v50) ? A : spr(from); B = (B && B._v50) ? B : spr(to); } // v50: espera la hoja nueva
           let im = B, white = false, hop = 0;
           if (!RM && el < 1.8) { // parpadeo de evolución (cada vez más rápido), sin auras ni brillos
             const per = Math.max(0.07, 0.32 - el * 0.15);
